@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: scrape-backend
+    networks:
+      - infrastructure_calvin-network
+    expose:
+      - "8000"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL}
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: scrape-frontend
+    networks:
+      - infrastructure_calvin-network
+    expose:
+      - "3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+    restart: unless-stopped
+
+networks:
+  infrastructure_calvin-network:
+    external: true

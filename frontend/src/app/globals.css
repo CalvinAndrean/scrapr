@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are imported in layout.tsx */
+
+@layer base {
+  :root {
+    --background: #09090F;
+    --foreground: #F0F2FF;
+    --surface: #111118;
+    --surface2: #17171F;
+    --card: #111118;
+    --card-foreground: #F0F2FF;
+    --primary: #00D4FF;
+    --primary-foreground: #0A0A0F;
+    --secondary: #17171F;
+    --secondary-foreground: #F0F2FF;
+    --destructive: #FF5C5C;
+    --destructive-foreground: #0A0A0F;
+    --muted: rgba(255,255,255,0.07);
+    --muted-foreground: #7B7E96;
+    --accent: rgba(0,212,255,0.08);
+    --accent-foreground: #F0F2FF;
+    --popover: #111118;
+    --popover-foreground: #F0F2FF;
+    --border: rgba(255,255,255,0.07);
+    --input: rgba(255,255,255,0.07);
+    --ring: #00D4FF;
+    --radius: 0.5rem;
+    --cyan: #00D4FF;
+    --cyan-glow: rgba(0,212,255,0.18);
+    --cyan-soft: rgba(0,212,255,0.08);
+    --text: #F0F2FF;
+    --text-muted: #7B7E96;
+    --text-dim: #3D4060;
+    --success: #00E5A0;
+    --warning: #FFB547;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-dm), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-syne), system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-surface { background-color: var(--surface) !important; }
+  .bg-surface2 { background-color: var(--surface2) !important; }
+  .bg-cyan-soft { background-color: var(--cyan-soft) !important; }
+  .border-custom { border-color: var(--border) !important; }
+  .border-cyan { border-color: var(--cyan) !important; }
+  .text-cyan { color: var(--cyan) !important; }
+  .text-muted { color: var(--text-muted) !important; }
+  .text-dim { color: var(--text-dim) !important; }
+  .shadow-cyan-glow {
+    box-shadow: 0 0 20px var(--cyan-glow) !important;
+  }
+  .bg-cyan { background-color: var(--cyan) !important; }
+}
+
+/* Grid background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.05;
+}
+
+/* Radial glow orb (top center) */
+body::after {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+  z-index: -1;
+  opacity: 0.12;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Markdown prose improvements */
+.prose p {
+  margin-bottom: 1em !important;
+  margin-top: 1em !important;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  margin-top: 1.5em !important;
+  margin-bottom: 0.75em !important;
+}
+
+.prose ul, .prose ol {
+  margin-top: 1em !important;
+  margin-bottom: 1em !important;
+}
+
+.prose li {
+  margin-bottom: 0.5em !important;
+}
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+/* Sonner responsive */
+.sonner-toaster {
+  left: auto !important;
+  right: 1rem !important;
+  transform: none !important;
+}
+@media (max-width: 640px) {
+  .sonner-toaster {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+}
